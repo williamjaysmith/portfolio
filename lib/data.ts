@@ -40,6 +40,14 @@ export const codeProjects: CodeProject[] = [
 
 export const designProjects: DesignProject[] = [
   {
+    title: "3D modeling",
+    description: "An audio plugin has no physical product to pick up, so its interface has to make it feel real. For MultiFuzz, a fuzz plugin I'm building for Strangebad Effects, I modeled the whole unit in Blender as if it were a piece of hardware sitting on your desk.<br><br>The knobs, buttons, lights and meters are rendered as separate pieces, so each one can turn, press or light up on its own. Musicians get controls that work the way they expect from real gear, and the company gets a 3D model it can render new artwork from as the design changes.<br><br>MultiFuzz is currently in development.",
+    tech: ["Blender", "JUCE"],
+    link: "#",
+    github: "#",
+    image: "/Images/Design/multifuzz.jpg",
+  },
+  {
     title: "Illustration",
     description: "A playful, hand-drawn portfolio. Less conventional in usability and approachability, but full of character. It was a fun opportunity to turn my textured illustration aesthetic into a functioning website.",
     tech: ["Procreate", "True Grit"],

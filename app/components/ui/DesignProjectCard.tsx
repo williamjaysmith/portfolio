@@ -5,6 +5,12 @@ import { DesignProject } from "@/lib/types";
 import Image from "next/image";
 import { useLazyVideo } from "@/app/hooks/useLazyVideo";
 
+/** Wide images pan sideways; the distance is the share of the image a square card crops off. */
+const SIDEWAYS_PAN: Record<string, string> = {
+  "3D modeling": "-45%",
+  "Brand Design": "-63%",
+};
+
 interface DesignProjectCardProps {
   project: DesignProject;
   index: number;
@@ -110,7 +116,7 @@ export default function DesignProjectCard({
                 }}
               />
             </motion.div>
-          ) : project.title === "Brand Design" ? (
+          ) : SIDEWAYS_PAN[project.title] ? (
             <motion.div
               className="absolute top-0 left-0"
               style={{
@@ -118,7 +124,7 @@ export default function DesignProjectCard({
                 width: "auto",
               }}
               animate={{
-                x: ["0%", "-63%", "0%"],
+                x: ["0%", SIDEWAYS_PAN[project.title], "0%"],
               }}
               transition={{
                 duration: 15,
@@ -132,7 +138,7 @@ export default function DesignProjectCard({
                 width={2000}
                 height={800}
                 loading="lazy"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 640px) 200vw, (max-width: 1024px) 100vw, 66vw"
                 className="h-full w-auto"
                 style={{
                   objectFit: "contain",
